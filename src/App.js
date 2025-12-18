@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
+import axios from "axios";
+import EquipmentForm from "./components/EquipmentForm";
+import EquipmentTable from "./components/EquipmentTable";
 
 function App() {
+  const [equipment, setEquipment] = useState([]);
+  const [editingItem, setEditingItem] = useState(null);
+
+  const fetchEquipment = async () => {
+    const res = await axios.get("http://localhost:5000/api/equipment");
+    setEquipment(res.data);
+  };
+
+  useEffect(() => {
+    fetchEquipment();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: 20 }}>
+      <h2>Equipment Tracker</h2>
+      <EquipmentForm
+        fetchEquipment={fetchEquipment}
+        editingItem={editingItem}
+        setEditingItem={setEditingItem}
+      />
+      <EquipmentTable
+        equipment={equipment}
+        fetchEquipment={fetchEquipment}
+        setEditingItem={setEditingItem}
+      />
     </div>
   );
 }
