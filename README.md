@@ -21,7 +21,7 @@ A simple full-stack web application to manage equipment. Users can view, add, ed
 - Database: JSON file
 - HTTP Requests: Axios
 
-## How to Run Locally
+## Run Locally
 
 ### Backend
 1. Open terminal in `equipment-tracker/backend`
