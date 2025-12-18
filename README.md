@@ -21,7 +21,10 @@ A simple full-stack web application to manage equipment. Users can view, add, ed
 - Database: JSON file
 - HTTP Requests: Axios
 
-## How to Run Locally
+HEAD
+
+## Run Locally
+ 35ec671eb4c69e0f114c2bc76fc2f247c260eeb6
 
 ### Backend
 1. Open terminal in `equipment-tracker/backend`
@@ -40,4 +43,8 @@ npm install
 
 
 Start React app:
+HEAD
 npm start
+
+npm start
+ 35ec671eb4c69e0f114c2bc76fc2f247c260eeb6
